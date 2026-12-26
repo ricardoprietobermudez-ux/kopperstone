@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from '@/components/home/Hero';
 import BookingSection from '@/components/home/BookingSection';
+import StickyBookButton from '@/components/home/StickyBookButton';
 import WhoWeAre from '@/components/home/WhoWeAre';
 import KitchenTeaser from '@/components/home/KitchenTeaser';
 import ProcessSection from '@/components/home/ProcessSection';
@@ -15,6 +16,7 @@ export default function Home() {
       <WhoWeAre />
       <ProcessSection />
       <CtaSection />
+      <StickyBookButton />
     </div>
   );
 }
