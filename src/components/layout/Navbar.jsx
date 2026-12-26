@@ -4,6 +4,7 @@ import { useLanguage } from '@/lib/i18n';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import ContactModal from './ContactModal';
+import { CALENDLY_URL } from '@/lib/booking';
 
 const kitchenPaths = [
   { key: 'kitchens', path: '/kitchens' },
@@ -103,9 +104,7 @@ export default function Navbar() {
               ))}
             </div>
             <div className="w-px h-4 bg-cream/10" />
-            <button onClick={() => setContactModal(true)} className="bg-gold text-navy text-[11px] font-sans tracking-wide uppercase px-5 py-2 hover:bg-gold/90 transition-colors">
-              Get in Touch
-            </button>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="bg-gold text-navy text-[11px] font-sans tracking-wide uppercase px-5 py-2 hover:bg-gold/90 transition-colors">Book a Consultation</a>
           </div>
 
           {/* Mobile hamburger */}
@@ -168,9 +167,7 @@ export default function Navbar() {
             ))}
             <Link to="/trade" className="block py-2.5 text-sm text-cream/40 hover:text-cream border-b border-cream/5">{t('trade.nav.forDevelopers')}</Link>
             <div className="pt-6">
-              <button onClick={() => setMobileOpen(false) || setContactModal(true)} className="block w-full text-center bg-gold text-navy text-sm font-sans tracking-wide uppercase px-6 py-3">
-                Get in Touch
-              </button>
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-gold text-navy text-sm font-sans tracking-wide uppercase px-6 py-3">Book a Consultation</a>
             </div>
             <div className="flex gap-3 pt-4">
               {['en','es','fr'].map(l => (
