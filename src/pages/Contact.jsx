@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+import { CALENDLY_URL, hasCalendly } from '@/lib/booking';
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
@@ -152,7 +153,12 @@ export default function Contact() {
         <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
           <div className="gold-overline mb-5">CONTACT</div>
           <h1 className="font-serif text-4xl md:text-5xl text-cream tracking-tight">Request a Project<br /><em className="text-gold italic">Consultation</em></h1>
-          <p className="mt-4 text-cream/45 text-base font-sans">Our team responds within one business day.</p>
+          <p className="mt-4 text-cream/45 text-base font-sans">Book a free 30-minute kitchen or bathroom consultation online, or send the form and our team responds within one business day.</p>
+          {hasCalendly && (
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mt-6 bg-gold text-navy px-8 py-3.5 text-sm font-sans uppercase tracking-wide hover:bg-gold/90 transition-colors">
+              Book Online with Calendly <ArrowRight className="w-4 h-4" />
+            </a>
+          )}
         </div>
       </section>
 
@@ -396,8 +402,6 @@ export default function Contact() {
                   <div className="flex items-start gap-2 text-sm text-cream/40 font-sans"><MapPin className="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5" /><span>Austin, Texas, USA</span></div>
                 </div>
                 <div className="pt-3 border-t border-cream/10">
-                  <div className="flex items-center gap-2 text-sm text-cream/40 font-sans"><Phone className="w-3.5 h-3.5 text-gold" /><span>+1 (437) 494-7775</span></div>
-                  <p className="text-[10px] text-cream/30 font-sans mt-1">Serves both Canada and U.S. offices</p>
                 </div>
               </div>
             </div>
