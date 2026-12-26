@@ -26,7 +26,7 @@ const translations = {
       headline1: 'Your Home,',
       headline2: 'Designed & Built',
       headline3: 'The Way You Imagined',
-      sub: 'Custom kitchens and bathrooms for single-family homes across North America designed, sourced, and installed by one team, start to finish.',
+      sub: 'Custom kitchens and bathrooms in Toronto & the GTA — designed, sourced, and installed by one team, start to finish.',
       cta: 'Request a Consultation',
       secondary: 'View Collections',
     },
@@ -37,7 +37,7 @@ const translations = {
       headline2: 'the way',
       headline3: 'you ',
       headline4: 'live',
-      body1: 'We design, supply, and install kitchens and bathrooms for homes across North America. This edition is our Single-Family Collection.',
+      body1: 'We design, supply, and install kitchens and bathrooms for homes in Toronto & the GTA. This edition is our Single-Family Collection.',
       body2: '',
     },
     pillars: {
