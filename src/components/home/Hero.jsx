@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { CALENDLY_URL } from '@/lib/booking';
 
 export default function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="relative min-h-screen flex items-end overflow-hidden bg-navy">
+    <section className="relative min-h-[82vh] flex items-center overflow-hidden bg-navy">
       <div className="absolute inset-0">
         <video autoPlay muted loop playsInline className="w-full h-full object-cover opacity-55">
           <source src="/video.mp4" type="video/mp4" />
@@ -17,7 +18,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-tl from-navy via-navy/40 to-transparent" />
       </div>
 
-      <div className="relative z-10 w-full max-w-screen-xl mx-auto px-6 lg:px-10 pb-24 pt-40">
+      <div className="relative z-10 w-full max-w-screen-xl mx-auto px-6 lg:px-10 pb-16 pt-28">
         <div className="max-w-2xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
             <div className="gold-overline mb-8">{t('hero.tag')}</div>
@@ -38,7 +39,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
-            className="mt-8 text-cream/50 text-base leading-relaxed max-w-lg font-sans">
+            className="mt-8 text-cream/75 text-base leading-relaxed max-w-lg font-sans">
             
             {t('hero.sub')}
           </motion.p>
@@ -49,9 +50,9 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.7 }}
             className="mt-10 flex flex-col sm:flex-row gap-4">
             
-            <Link to="/contact" className="inline-flex items-center justify-center gap-3 bg-gold text-navy px-8 py-4 text-sm font-sans tracking-wide uppercase hover:bg-gold/90 transition-colors">
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 bg-gold text-navy px-8 py-4 text-sm font-sans tracking-wide uppercase hover:bg-gold/90 transition-colors">
               {t('hero.cta')} <ArrowRight className="w-4 h-4" />
-            </Link>
+            </a>
             
 
             
