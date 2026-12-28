@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '@/lib/i18n';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import ContactModal from './ContactModal';
-import { CALENDLY_URL } from '@/lib/booking';
+import { CALENDLY_URL, SANTIAGO_PHONE_DISPLAY, SANTIAGO_PHONE_HREF } from '@/lib/booking';
 
 const kitchenPaths = [
   { key: 'kitchens', path: '/kitchens' },
@@ -104,11 +104,11 @@ export default function Navbar() {
               ))}
             </div>
             <div className="w-px h-4 bg-cream/10" />
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="bg-gold text-navy text-[11px] font-sans tracking-wide uppercase px-5 py-2 hover:bg-gold/90 transition-colors">Book a Consultation</a>
+            <a href={SANTIAGO_PHONE_HREF} aria-label={`Call Santiago at ${SANTIAGO_PHONE_DISPLAY}`} className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-sans tracking-widest uppercase text-cream/70 hover:text-gold transition-colors"><Phone className="w-3.5 h-3.5" />Santiago {SANTIAGO_PHONE_DISPLAY}</a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="bg-gold text-navy text-[11px] font-sans tracking-wide uppercase px-5 py-2 hover:bg-gold/90 transition-colors">Book a Consultation</a>
           </div>
 
           {/* Mobile hamburger */}
-          <button className="lg:hidden ml-auto text-cream/70" onClick={() => setMobileOpen(!mobileOpen)}>
+          <a href={SANTIAGO_PHONE_HREF} aria-label={`Call Santiago at ${SANTIAGO_PHONE_DISPLAY}`} className="lg:hidden ml-auto p-2 text-cream/70 hover:text-gold transition-colors"><Phone className="w-5 h-5" /></a><button className="lg:hidden text-cream/70" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -167,7 +167,7 @@ export default function Navbar() {
             ))}
             <Link to="/trade" className="block py-2.5 text-sm text-cream/40 hover:text-cream border-b border-cream/5">{t('trade.nav.forDevelopers')}</Link>
             <div className="pt-6">
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-gold text-navy text-sm font-sans tracking-wide uppercase px-6 py-3">Book a Consultation</a>
+              <a href={SANTIAGO_PHONE_HREF} onClick={() => setMobileOpen(false)} className="flex w-full items-center justify-center gap-2 text-center mt-6 mb-3 px-6 py-3 border border-gold/40 text-gold text-xs font-sans tracking-widest uppercase"><Phone className="w-4 h-4" />Call Santiago {SANTIAGO_PHONE_DISPLAY}</a><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-gold text-navy text-sm font-sans tracking-wide uppercase px-6 py-3">Book a Consultation</a>
             </div>
             <div className="flex gap-3 pt-4">
               {['en','es','fr'].map(l => (

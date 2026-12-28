@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Linkedin } from 'lucide-react';
+import { Linkedin, Phone } from 'lucide-react'; import { SANTIAGO_PHONE_DISPLAY, SANTIAGO_PHONE_HREF } from '@/lib/booking';
 
 export default function Footer() {
   return (
@@ -18,7 +18,7 @@ export default function Footer() {
             <div className="mt-6 space-y-1.5">
               <p className="text-[10px] font-sans text-gold/60 uppercase tracking-widest">General Inquiries</p>
               <a href="mailto:info@kopperstone.com" className="text-xs text-cream/40 hover:text-gold transition-colors">info@kopperstone.com</a>
-              <p className="text-[10px] font-sans text-gold/60 uppercase tracking-widest mt-3">Canada HQ · U.S. — Austin, TX</p>
+              <p className="text-[10px] font-sans text-gold/60 uppercase tracking-widest mt-3">Call Santiago</p><a href={SANTIAGO_PHONE_HREF} aria-label={`Call Santiago at ${SANTIAGO_PHONE_DISPLAY}`} className="inline-flex items-center gap-1.5 text-xs text-cream/40 hover:text-gold transition-colors"><Phone className="w-3.5 h-3.5" />{SANTIAGO_PHONE_DISPLAY}</a><p className="text-[10px] font-sans text-gold/60 uppercase tracking-widest mt-3">Canada HQ · U.S. — Austin, TX</p>
             </div>
           </div>
 
